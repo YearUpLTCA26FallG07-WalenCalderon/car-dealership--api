@@ -1,10 +1,13 @@
 package com.pluralsight.dealership.model;
 
+import jakarta.persistence.Entity;
+
 import java.math.BigDecimal;
 import java.math.MathContext;
 import java.math.RoundingMode;
 import java.time.LocalDateTime;
 
+@Entity
 public class LeaseContract extends Contract {
 
     private static final BigDecimal ENDING_VALUE_RATE =

@@ -1,158 +1,28 @@
 package com.pluralsight.dealership.model;
 
+import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 
-import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.List;
-
+@Entity
 public class Dealership {
-
-    private long dealershipId;
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private long dealershipId;
+
     private String name;
     private String address;
     private String phone;
-
-    private final ArrayList<Vehicle> inventory;
 
     public Dealership(String name, String address, String phone) {
         this.name = name;
         this.address = address;
         this.phone = phone;
-        this.inventory = new ArrayList<>();
     }
 
-    public List<Vehicle> getAllVehicles() {
-        return new ArrayList<>(inventory);
-    }
-
-
-    public Vehicle getVehicleByVin(int vin) {
-        for (Vehicle vehicle : inventory) {
-            if (vehicle.getVehicleVin() == vin) {
-                return vehicle;
-            }
-        }
-        return null;
-    }
-
-
-    public List<Vehicle> getVehiclesByPrice(
-            BigDecimal minPrice,
-            BigDecimal maxPrice) {
-
-        List<Vehicle> results = new ArrayList<>();
-
-        for (Vehicle vehicle : inventory) {
-
-            if (vehicle.getPrice().compareTo(minPrice) >= 0
-                    && vehicle.getPrice().compareTo(maxPrice) <= 0) {
-
-                results.add(vehicle);
-            }
-        }
-
-        return results;
-    }
-
-    public List<Vehicle> getVehiclesByMakeModel(
-            String make,
-            String model) {
-
-        List<Vehicle> results = new ArrayList<>();
-
-        for (Vehicle vehicle : inventory) {
-
-            if (vehicle.getMake().toLowerCase()
-                    .contains(make.trim().toLowerCase())
-                    && vehicle.getModel().toLowerCase()
-                    .contains(model.trim().toLowerCase())) {
-
-                results.add(vehicle);
-            }
-        }
-
-        return results;
-    }
-
-    public List<Vehicle> getVehiclesByYear(
-            int minYear,
-            int maxYear) {
-
-        List<Vehicle> results = new ArrayList<>();
-
-        for (Vehicle vehicle : inventory) {
-
-            if (vehicle.getYear() >= minYear
-                    && vehicle.getYear() <= maxYear) {
-
-                results.add(vehicle);
-            }
-        }
-
-        return results;
-    }
-
-    public List<Vehicle> getVehiclesByColor(String color) {
-
-        List<Vehicle> results = new ArrayList<>();
-
-        for (Vehicle vehicle : inventory) {
-
-            if (vehicle.getColor().equalsIgnoreCase(color.trim())) {
-                results.add(vehicle);
-            }
-        }
-
-        return results;
-    }
-
-    public List<Vehicle> getVehiclesByMileage(
-            int minMileage,
-            int maxMileage) {
-
-        List<Vehicle> results = new ArrayList<>();
-
-        for (Vehicle vehicle : inventory) {
-
-            if (vehicle.getOdometer() >= minMileage
-                    && vehicle.getOdometer() <= maxMileage) {
-
-                results.add(vehicle);
-            }
-        }
-
-        return results;
-    }
-
-    public List<Vehicle> getVehiclesByType(String vehicleType) {
-
-        List<Vehicle> results = new ArrayList<>();
-
-        for (Vehicle vehicle : inventory) {
-
-            if (vehicle.getVehicleType()
-                    .equalsIgnoreCase(vehicleType.trim())) {
-
-                results.add(vehicle);
-            }
-        }
-
-        return results;
-    }
-
-    public void addVehicle(Vehicle vehicle) {
-        inventory.add(vehicle);
-    }
-
-    public void removeVehicle(Vehicle vehicle) {
-        inventory.remove(vehicle);
-    }
+    public Dealership() {}
 
     public String getName() {
         return name;

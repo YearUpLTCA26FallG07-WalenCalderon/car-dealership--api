@@ -13,7 +13,7 @@ import java.math.BigDecimal;
 @Entity
 public class Vehicle {
     @Id
-    private int vehicleVin;
+    private int vin;
     private int year;
     private String make;
     private String model;
@@ -27,7 +27,7 @@ public class Vehicle {
                    String vehicleType, String color,
                    int odometer, BigDecimal price) {
 
-        this.vehicleVin = vehicleVin;
+        this.vin = vin;
         this.year = year;
         this.make = make;
         this.model = model;
@@ -40,12 +40,12 @@ public class Vehicle {
     public Vehicle() {}
 
 
-    public int getVehicleVin() {
-        return vehicleVin;
+    public int getVin() {
+        return vin;
     }
 
-    public void setVehicleVin(int vehicleVin) {
-        this.vehicleVin = vehicleVin;
+    public void setVin(int vin) {
+        this.vin = vin;
     }
 
     public int getYear() {
@@ -108,7 +108,7 @@ public class Vehicle {
     public String toString() {
         return String.format(
                 "%d | %d | %s | %s | %s | %s | %d miles | $%s",
-                vehicleVin,
+                vin,
                 year,
                 make,
                 model,

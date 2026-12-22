@@ -16,6 +16,10 @@ public abstract class Contract {
     private LocalDateTime dateTime;
     private String name;
     private String gmail;
+    private int vin;
+    // TODO Asignar el VIN y recuperar el vehículo por ese identificador.
+
+    @Transient
     private Vehicle vehicleSold;
 
     public Contract(LocalDateTime dateTime, String name,
