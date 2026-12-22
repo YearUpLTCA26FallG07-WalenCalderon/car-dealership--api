@@ -1,6 +1,7 @@
 package com.pluralsight.dealership.service;
 
 import com.pluralsight.dealership.model.Vehicle;
+import com.pluralsight.dealership.repository.VehicleRepository;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
@@ -10,29 +11,33 @@ import java.util.List;
 
 @Service
 public class VehicleService {
-    // TODO Conectar el inventario de estos métodos con VehicleRepository.
-    public ResponseEntity<Vehicle> getAllVehicles() {
-        return null;  //todo return managin it with repository
+    private final VehicleRepository vehicleRepository;
+
+    public VehicleService(VehicleRepository vehicleRepository) {
+        this.vehicleRepository = vehicleRepository;
     }
+
+
+    public List<Vehicle> getAllVehicles() {
+
+        return vehicleRepository.findAll();
+    }
+
 
 
     public Vehicle getVehicleByVin(int vin) {
-        for (Vehicle vehicle : inventory) {
-            if (vehicle.getVin() == vin) {
-                return vehicle;
-            }
-        }
-        return null;
+        return vehicleRepository.findById(vin)
+                .orElseThrow(() -> new RuntimeException("Vehicle with VIN " + vin + " not found"));
     }
 
 
-    public List<Vehicle> getVehiclesByPrice(
+    public  List<Vehicle> getVehiclesByPrice(
             BigDecimal minPrice,
             BigDecimal maxPrice) {
 
         List<Vehicle> results = new ArrayList<>();
 
-        for (Vehicle vehicle : inventory) {
+        for (Vehicle vehicle : vehicleRepository.findAll()) {
 
             if (vehicle.getPrice().compareTo(minPrice) >= 0
                     && vehicle.getPrice().compareTo(maxPrice) <= 0) {
@@ -50,7 +55,7 @@ public class VehicleService {
 
         List<Vehicle> results = new ArrayList<>();
 
-        for (Vehicle vehicle : inventory) {
+        for (Vehicle vehicle :vehicleRepository.findAll() ) {
 
             if (vehicle.getMake().toLowerCase()
                     .contains(make.trim().toLowerCase())
@@ -70,7 +75,7 @@ public class VehicleService {
 
         List<Vehicle> results = new ArrayList<>();
 
-        for (Vehicle vehicle : inventory) {
+        for (Vehicle vehicle : vehicleRepository.findAll()) {
 
             if (vehicle.getYear() >= minYear
                     && vehicle.getYear() <= maxYear) {
@@ -86,7 +91,7 @@ public class VehicleService {
 
         List<Vehicle> results = new ArrayList<>();
 
-        for (Vehicle vehicle : inventory) {
+        for (Vehicle vehicle : vehicleRepository.findAll() ) {
 
             if (vehicle.getColor().equalsIgnoreCase(color.trim())) {
                 results.add(vehicle);
@@ -102,7 +107,7 @@ public class VehicleService {
 
         List<Vehicle> results = new ArrayList<>();
 
-        for (Vehicle vehicle : inventory) {
+        for (Vehicle vehicle : vehicleRepository.findAll() ) {
 
             if (vehicle.getOdometer() >= minMileage
                     && vehicle.getOdometer() <= maxMileage) {
@@ -118,7 +123,7 @@ public class VehicleService {
 
         List<Vehicle> results = new ArrayList<>();
 
-        for (Vehicle vehicle : inventory) {
+        for (Vehicle vehicle : vehicleRepository.findAll()  ) {
 
             if (vehicle.getVehicleType()
                     .equalsIgnoreCase(vehicleType.trim())) {
@@ -130,16 +135,28 @@ public class VehicleService {
         return results;
     }
 
-    public void addVehicle(Vehicle vehicle) {
-        inventory.add(vehicle);
+    public Vehicle addVehicle(Vehicle vehicle) {
+        return vehicleRepository.save(vehicle);
     }
 
-    public void removeVehicle(Vehicle vehicle) {
-        inventory.remove(vehicle);
+    public void removeVehicle(int vin) {
+
+        Vehicle vehicle = vehicleRepository.findById(vin)
+                .orElseThrow(() -> new RuntimeException("Vehicle with VIN " + vin + " not found"));
+
+        vehicleRepository.delete(vehicle);
     }
 
     public Vehicle updateVehicle(int vin, Vehicle request) {
-        // TODO Actualizar el registro mediante el repositorio.
-        return null;
+        Vehicle vehicle = getVehicleByVin(vin);
+        vehicle.setYear(request.getYear());
+        vehicle.setMake(request.getMake());
+        vehicle.setModel(request.getModel());
+        vehicle.setVehicleType(request.getVehicleType());
+        vehicle.setColor(request.getColor());
+        vehicle.setOdometer(request.getOdometer());
+        vehicle.setPrice(request.getPrice());
+
+        return vehicleRepository.save(vehicle);
     }
 }

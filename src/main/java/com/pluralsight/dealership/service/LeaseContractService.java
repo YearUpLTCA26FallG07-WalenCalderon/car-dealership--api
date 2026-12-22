@@ -1,34 +1,71 @@
 package com.pluralsight.dealership.service;
 
 import com.pluralsight.dealership.model.LeaseContract;
+import com.pluralsight.dealership.model.Vehicle;
+import com.pluralsight.dealership.repository.LeaseContractRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
 public class LeaseContractService {
+    private final LeaseContractRepository leaseContractRepository;
+    private final VehicleService vehicleService;
+
+    public LeaseContractService(LeaseContractRepository leaseContractRepository, VehicleService vehicleService) {
+        this.leaseContractRepository = leaseContractRepository;
+        this.vehicleService = vehicleService;
+    }
+
     public List<LeaseContract> getAllLeaseContracts() {
-        // TODO Listar los registros del repositorio.
-        return null;
+        List<LeaseContract> contracts = leaseContractRepository.findAll();
+        for (LeaseContract contract : contracts) {
+            loadVehicle(contract);
+        }
+        return contracts;
     }
 
     public LeaseContract getLeaseContractById(long id) {
-        // TODO Buscar el registro por su identificador.
-        return null;
+        LeaseContract contract = findContract(id);
+        loadVehicle(contract);
+        return contract;
     }
 
     public LeaseContract createLeaseContract(LeaseContract request) {
-        // TODO Guardar el registro.
-        return null;
+        return saveContract(new LeaseContract(), request);
     }
 
     public LeaseContract updateLeaseContract(long id, LeaseContract request) {
-        // TODO Actualizar el registro mediante el repositorio.
-        return null;
+        return saveContract(findContract(id), request);
     }
 
     public Boolean deleteLeaseContract(long id) {
-        // TODO Eliminar el registro por su identificador.
-        return null;
+        leaseContractRepository.delete(findContract(id));
+        return true;
+    }
+
+    private LeaseContract findContract(long id) {
+        return leaseContractRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Contract with ID " + id + " not found"));
+    }
+
+    private void loadVehicle(LeaseContract contract) {
+        contract.setVehicleSold(vehicleService.getVehicleByVin(contract.getVin()));
+    }
+
+    private LeaseContract saveContract(LeaseContract contract, LeaseContract request) {
+        Vehicle vehicle = vehicleService.getVehicleByVin(request.getVin());
+
+        int vehicleAge = request.getDateTime().getYear() - vehicle.getYear();
+        if (vehicleAge > 3) {
+            throw new IllegalArgumentException("Vehicles older than 3 years cannot be leased.");
+        }
+        contract.setVin(vehicle.getVin());
+        contract.setVehicleSold(vehicle);
+        contract.setDateTime(request.getDateTime());
+        contract.setName(request.getName());
+        contract.setGmail(request.getGmail());
+
+        return leaseContractRepository.save(contract);
     }
 }

@@ -1,7 +1,7 @@
 package com.pluralsight.dealership.controller;
 
 import com.pluralsight.dealership.model.LeaseContract;
-import org.springframework.http.ResponseEntity;
+import com.pluralsight.dealership.service.LeaseContractService;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -16,33 +16,34 @@ import java.util.List;
 @RestController
 @RequestMapping("/lease-contracts")
 public class LeaseContractController {
+    private final LeaseContractService leaseContractService;
+
+    public LeaseContractController(LeaseContractService leaseContractService) {
+        this.leaseContractService = leaseContractService;
+    }
+
     @GetMapping
     public List<LeaseContract> getAllLeaseContracts() {
-        // TODO Listar los registros mediante el servicio.
-        return null;
+        return leaseContractService.getAllLeaseContracts();
     }
 
     @GetMapping("/{id}")
     public LeaseContract getLeaseContractById(@PathVariable("id") long id) {
-        // TODO Consultar el registro mediante el servicio.
-        return null;
+        return leaseContractService.getLeaseContractById(id);
     }
 
     @PostMapping
     public LeaseContract createLeaseContract(@RequestBody LeaseContract request) {
-        // TODO Crear el registro mediante el servicio.
-        return null;
+        return leaseContractService.createLeaseContract(request);
     }
 
     @PutMapping("/{id}")
     public LeaseContract updateLeaseContract(@PathVariable("id") long id, @RequestBody LeaseContract request) {
-        // TODO Actualizar el registro mediante el servicio.
-        return null;
+        return leaseContractService.updateLeaseContract(id, request);
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteLeaseContract(@PathVariable("id") long id) {
-        // TODO Eliminar el registro mediante el servicio.
-        return null;
+    public Boolean deleteLeaseContract(@PathVariable("id") long id) {
+        return leaseContractService.deleteLeaseContract(id);
     }
 }

@@ -1,7 +1,7 @@
 package com.pluralsight.dealership.controller;
 
 import com.pluralsight.dealership.model.SalesContract;
-import org.springframework.http.ResponseEntity;
+import com.pluralsight.dealership.service.SalesContractService;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -16,33 +16,35 @@ import java.util.List;
 @RestController
 @RequestMapping("/sales-contracts")
 public class SalesContractController {
+
+    private final SalesContractService salesContractService;
+
+    public SalesContractController(SalesContractService salesContractService) {
+        this.salesContractService = salesContractService;
+    }
+
     @GetMapping
     public List<SalesContract> getAllSalesContracts() {
-        // TODO Listar los registros mediante el servicio.
-        return null;
+        return salesContractService.getAllSalesContracts();
     }
 
     @GetMapping("/{id}")
     public SalesContract getSalesContractById(@PathVariable("id") long id) {
-        // TODO Consultar el registro mediante el servicio.
-        return null;
+        return salesContractService.getSalesContractById(id);
     }
 
     @PostMapping
     public SalesContract createSalesContract(@RequestBody SalesContract request) {
-        // TODO Crear el registro mediante el servicio.
-        return null;
+        return salesContractService.createSalesContract(request);
     }
 
     @PutMapping("/{id}")
     public SalesContract updateSalesContract(@PathVariable("id") long id, @RequestBody SalesContract request) {
-        // TODO Actualizar el registro mediante el servicio.
-        return null;
+        return salesContractService.updateSalesContract(id, request);
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteSalesContract(@PathVariable("id") long id) {
-        // TODO Eliminar el registro mediante el servicio.
-        return null;
+    public boolean deleteSalesContract(@PathVariable("id") long id) {
+        return Boolean.TRUE.equals(salesContractService.deleteSalesContract(id));
     }
 }

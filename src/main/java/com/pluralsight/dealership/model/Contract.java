@@ -17,7 +17,6 @@ public abstract class Contract {
     private String name;
     private String gmail;
     private int vin;
-    // TODO Asignar el VIN y recuperar el vehículo por ese identificador.
 
     @Transient
     private Vehicle vehicleSold;
@@ -58,6 +57,14 @@ public abstract class Contract {
         this.gmail = gmail;
     }
 
+
+    public int getVin() {
+        return vin;
+    }
+
+    public void setVin(int vin) {
+        this.vin = vin;
+    }
 
     public Vehicle getVehicleSold() {
         return vehicleSold;

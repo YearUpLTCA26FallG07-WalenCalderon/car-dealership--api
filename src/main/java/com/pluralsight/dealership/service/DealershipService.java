@@ -1,34 +1,39 @@
 package com.pluralsight.dealership.service;
 
 import com.pluralsight.dealership.model.Dealership;
+import com.pluralsight.dealership.model.Vehicle;
+import com.pluralsight.dealership.repository.DealershipRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
 public class DealershipService {
+    private DealershipRepository dealershipRepository;
+
     public List<Dealership> getAllDealerships() {
-        // TODO Listar los registros del repositorio.
-        return null;
+        return dealershipRepository.findAll();
     }
 
     public Dealership getDealershipById(long id) {
-        // TODO Buscar el registro por su identificador.
-        return null;
+        return dealershipRepository.findById(id).orElseThrow(() -> new RuntimeException("Dealership with ID " + id + " not found"));
     }
 
     public Dealership createDealership(Dealership request) {
-        // TODO Guardar el registro.
-        return null;
+        return dealershipRepository.save(request);
     }
 
     public Dealership updateDealership(long id, Dealership request) {
-        // TODO Actualizar el registro mediante el repositorio.
-        return null;
+        Dealership dealership = getDealershipById(id);
+        dealership.setName(request.getName());
+        dealership.setAddress(request.getAddress());
+        dealership.setPhone(request.getPhone());
+        return dealershipRepository.save(dealership);
     }
 
     public Boolean deleteDealership(long id) {
-        // TODO Eliminar el registro por su identificador.
-        return null;
+        Dealership dealership = getDealershipById(id);
+        dealershipRepository.delete(dealership);
+        return true;
     }
 }

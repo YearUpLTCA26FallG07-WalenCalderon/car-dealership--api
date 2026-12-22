@@ -1,6 +1,7 @@
 package com.pluralsight.dealership.controller;
 
 import com.pluralsight.dealership.model.Dealership;
+import com.pluralsight.dealership.service.DealershipService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -16,33 +17,34 @@ import java.util.List;
 @RestController
 @RequestMapping("/dealerships")
 public class DealershipController {
+    private final DealershipService dealershipService;
+
+    public DealershipController(DealershipService dealershipService) {
+        this.dealershipService = dealershipService;
+    }
+
     @GetMapping
-    public List<Dealership> getAllDealerships() {
-        // TODO Listar los registros mediante el servicio.
-        return null;
+    public ResponseEntity<List<Dealership>> getAllDealerships() {
+        return ResponseEntity.ok(dealershipService.getAllDealerships());
     }
 
     @GetMapping("/{id}")
-    public Dealership getDealershipById(@PathVariable("id") long id) {
-        // TODO Consultar el registro mediante el servicio.
-        return null;
+    public ResponseEntity<Dealership> getDealershipById(@PathVariable("id") long id) {
+        return ResponseEntity.ok(dealershipService.getDealershipById(id));
     }
 
     @PostMapping
     public Dealership createDealership(@RequestBody Dealership request) {
-        // TODO Crear el registro mediante el servicio.
-        return null;
+        return dealershipService.createDealership(request);
     }
 
     @PutMapping("/{id}")
     public Dealership updateDealership(@PathVariable("id") long id, @RequestBody Dealership request) {
-        // TODO Actualizar el registro mediante el servicio.
-        return null;
+        return dealershipService.updateDealership(id, request);
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteDealership(@PathVariable("id") long id) {
-        // TODO Eliminar el registro mediante el servicio.
-        return null;
+    public boolean deleteDealership(@PathVariable("id") long id) {
+        return Boolean.TRUE.equals(dealershipService.deleteDealership(id));
     }
 }
