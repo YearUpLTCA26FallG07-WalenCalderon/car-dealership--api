@@ -1,4 +1,8 @@
-package com.pluralsight.Entities;
+package com.pluralsight.dealership.model;
+
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -6,6 +10,10 @@ import java.util.List;
 
 public class Dealership {
 
+    private long dealershipId;
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private String name;
     private String address;
     private String phone;
@@ -26,7 +34,7 @@ public class Dealership {
 
     public Vehicle getVehicleByVin(int vin) {
         for (Vehicle vehicle : inventory) {
-            if (vehicle.getVin() == vin) {
+            if (vehicle.getVehicleVin() == vin) {
                 return vehicle;
             }
         }

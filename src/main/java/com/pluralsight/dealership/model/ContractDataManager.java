@@ -1,4 +1,4 @@
-package com.pluralsight.Entities;
+package com.pluralsight.dealership.model;
 
 import java.io.BufferedWriter;
 import java.io.FileWriter;

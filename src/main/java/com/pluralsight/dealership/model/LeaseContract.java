@@ -1,4 +1,4 @@
-package com.pluralsight.Entities;
+package com.pluralsight.dealership.model;
 
 import java.math.BigDecimal;
 import java.math.MathContext;
@@ -33,6 +33,8 @@ public class LeaseContract extends Contract {
             );
         }
     }
+
+    public LeaseContract(){}
 
 
     public BigDecimal getExpectedEndingValue() {

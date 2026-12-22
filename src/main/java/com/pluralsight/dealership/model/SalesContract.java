@@ -1,10 +1,13 @@
-package com.pluralsight.Entities;
+package com.pluralsight.dealership.model;
+
+import jakarta.persistence.Entity;
 
 import java.math.BigDecimal;
 import java.math.MathContext;
 import java.math.RoundingMode;
 import java.time.LocalDateTime;
 
+@Entity
 public class SalesContract extends Contract {
 
     private static final BigDecimal TAX_RATE = new BigDecimal("0.05");
@@ -22,11 +25,13 @@ public class SalesContract extends Contract {
     public SalesContract(LocalDateTime dateTime, String name,
                          String gmail, Vehicle vehicleSold,
                          boolean financed) {
-
         super(dateTime, name, gmail, vehicleSold);
 
         this.financed = financed;
     }
+
+    protected SalesContract() {}
+
 
     public BigDecimal getSalesTaxAmount() {
         return getVehicleSold().getPrice()

@@ -1,9 +1,18 @@
-package com.pluralsight.Entities;
+package com.pluralsight.dealership.model;
+
+import jakarta.persistence.*;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
-public abstract class Contract {
 
+
+
+@Entity
+public abstract class Contract {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private long contractId;
+    private LocalDateTime dealDate;
     private LocalDateTime dateTime;
     private String name;
     private String gmail;
@@ -16,6 +25,9 @@ public abstract class Contract {
         this.name = name;
         this.gmail = gmail;
         this.vehicleSold = vehicleSold;
+    }
+
+    protected Contract() {
     }
 
     public LocalDateTime getDateTime() {
@@ -41,6 +53,7 @@ public abstract class Contract {
     public void setGmail(String gmail) {
         this.gmail = gmail;
     }
+
 
     public Vehicle getVehicleSold() {
         return vehicleSold;

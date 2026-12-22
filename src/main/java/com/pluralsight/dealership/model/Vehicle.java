@@ -1,10 +1,19 @@
-package com.pluralsight.Entities;
+package com.pluralsight.dealership.model;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
 
 import java.math.BigDecimal;
 
-public class Vehicle {
 
-    private int vin;
+
+
+@Entity
+public class Vehicle {
+    @Id
+    private int vehicleVin;
     private int year;
     private String make;
     private String model;
@@ -12,12 +21,13 @@ public class Vehicle {
     private String color;
     private int odometer;
     private BigDecimal price;
+    private long dealershipId;
 
     public Vehicle(int vin, int year, String make, String model,
                    String vehicleType, String color,
                    int odometer, BigDecimal price) {
 
-        this.vin = vin;
+        this.vehicleVin = vehicleVin;
         this.year = year;
         this.make = make;
         this.model = model;
@@ -27,12 +37,15 @@ public class Vehicle {
         this.price = price;
     }
 
-    public int getVin() {
-        return vin;
+    public Vehicle() {}
+
+
+    public int getVehicleVin() {
+        return vehicleVin;
     }
 
-    public void setVin(int vin) {
-        this.vin = vin;
+    public void setVehicleVin(int vehicleVin) {
+        this.vehicleVin = vehicleVin;
     }
 
     public int getYear() {
@@ -95,7 +108,7 @@ public class Vehicle {
     public String toString() {
         return String.format(
                 "%d | %d | %s | %s | %s | %s | %d miles | $%s",
-                vin,
+                vehicleVin,
                 year,
                 make,
                 model,
